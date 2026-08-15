@@ -1,7 +1,7 @@
 # Conclusões
 
 **Responsabilidade:** equipe  
-**Prazo:** 18/08/2026
+**Prazo:** 17/08/2026
 
 ## Síntese
 
@@ -14,4 +14,3 @@ Consolidar os resultados das pesquisas e do experimento, incluindo custos, manut
 ## Trabalhos futuros
 
 Apontar evoluções possíveis sem apresentá-las como parte já entregue.
-
