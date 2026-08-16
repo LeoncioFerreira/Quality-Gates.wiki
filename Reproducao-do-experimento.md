@@ -1,8 +1,3 @@
-# Reprodução do experimento
-
-**Responsável:** Leôncio Ferreira  
-**Prazo:** 17/08/2026
-
 ## Pré-requisitos
 
 - Git instalado e acesso de escrita ao repositório;
