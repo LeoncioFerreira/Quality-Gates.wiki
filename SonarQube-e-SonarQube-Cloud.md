@@ -1,8 +1,3 @@
-# SonarQube e SonarQube Cloud
-
-**Responsável pela página:** Leôncio Ferreira  
-**Escopo:** escolha da plataforma e integração do Quality Gate
-
 ## O que é SonarQube?
 
 SonarQube é uma plataforma de análise contínua de código. Ela inspeciona bugs, vulnerabilidades, code smells, cobertura e duplicação e consolida os resultados em um **Quality Gate**.
