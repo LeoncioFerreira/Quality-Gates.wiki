@@ -164,7 +164,7 @@ merge e etapas de CD
 
 ## 6. Aplicação ao experimento deste projeto
 
-No projeto analisado, o repositório utiliza **Kotlin/JVM** e possui um workflow do GitHub Actions localizado em `.github/workflows/ci.yml`.
+No projeto, o repositório utiliza **Kotlin/JVM** e possui um workflow do GitHub Actions localizado em `.github/workflows/ci.yml`.
 
 Em pushes e pull requests direcionados à branch `develop`, o job chamado **Pipeline CI** utiliza Ubuntu, configura o **JDK 17** e executa o seguinte comando:
 
