@@ -5,106 +5,150 @@
 
 ## 1. O que é um Quality Gate e qual problema ele resolve?
 
-Um **Quality Gate** (portão de qualidade) é um ponto de decisão do processo de desenvolvimento no qual uma alteração é comparada com critérios objetivos previamente definidos. O resultado normalmente é binário: a alteração **passa** e pode seguir para a próxima etapa, ou **falha** e precisa ser corrigida antes de avançar.
+Um **Quality Gate** (portão de qualidade) funciona como um ponto de controle dentro do processo de desenvolvimento. Antes que uma alteração avance para a próxima etapa, ela é comparada com alguns critérios de qualidade definidos pela equipe.
 
-O gate não é uma ferramenta específica. Ele é uma política de decisão que pode ser implementada por ferramentas de integração contínua, análise estática, testes, segurança ou pelas regras da plataforma de hospedagem do código. No SonarQube, por exemplo, um gate pode exigir que o código novo não introduza problemas, que todos os pontos críticos de segurança sejam revisados, que a cobertura do código novo seja de pelo menos 80% e que sua duplicação não ultrapasse 3%. No GitHub, verificações de status obrigatórias e aprovações de revisão podem impedir o merge de uma pull request.
+Na prática, o resultado costuma ser simples: a alteração **passa** pelo gate e pode continuar no fluxo ou **falha** e precisa ser corrigida antes de avançar.
 
-O problema central que o Quality Gate resolve é impedir que uma decisão importante dependa apenas de memória, pressa ou avaliação subjetiva. Sem um gate, o pipeline pode até produzir relatórios de testes, cobertura ou segurança, mas a equipe ainda consegue ignorá-los e integrar uma alteração defeituosa. Ao transformar requisitos mínimos em condições de avanço, o gate oferece feedback rápido e repetível e reduz a chance de regressões chegarem à branch compartilhada ou à produção.
+É importante destacar que um Quality Gate não é uma ferramenta específica. Ele representa uma **regra de decisão**, que pode ser aplicada com a ajuda de ferramentas de integração contínua, testes automatizados, análise estática, segurança ou até mesmo pelas próprias configurações da plataforma onde o código está hospedado.
 
-Exemplos:
+No SonarQube, por exemplo, é possível configurar um Quality Gate para verificar se o código novo introduziu problemas, se os pontos críticos de segurança foram revisados, se existe uma cobertura mínima de testes e se a quantidade de código duplicado permanece dentro do limite definido. No GitHub, verificações obrigatórias do pipeline e aprovações de revisão também podem ser configuradas para impedir o merge de uma pull request.
 
-- bloquear uma pull request se o projeto não compilar;
-- bloquear quando qualquer teste automatizado falhar;
-- exigir que não existam vulnerabilidades novas de severidade crítica;
-- exigir cobertura mínima no código novo;
-- exigir ao menos uma aprovação humana antes do merge;
-- apenas alertar sobre uma pequena queda de cobertura, sem bloquear, enquanto a equipe calibra o limite.
+O principal problema que o Quality Gate busca resolver é evitar que decisões importantes sobre qualidade dependam apenas da memória, da pressa ou da avaliação subjetiva de quem está desenvolvendo.
+
+Sem um gate, o pipeline pode gerar relatórios de testes, cobertura ou segurança, mas nada impede que esses resultados sejam ignorados e que uma alteração problemática seja integrada. Quando esses requisitos mínimos passam a ser condições para continuar o fluxo, o processo se torna mais previsível e repetível, além de permitir que problemas sejam encontrados mais cedo.
+
+Alguns exemplos de Quality Gates são:
+
+- bloquear uma pull request caso o projeto não compile;
+- bloquear a alteração quando algum teste automatizado falhar;
+- impedir a entrada de novas vulnerabilidades de severidade crítica;
+- exigir uma cobertura mínima de testes no código novo;
+- exigir pelo menos uma aprovação humana antes do merge;
+- gerar apenas um alerta quando houver uma pequena queda de cobertura, sem bloquear a PR enquanto a equipe ainda estiver ajustando o limite.
 
 ## 2. Quality Gate, Quality Assurance e revisão de código
 
-Os três conceitos se complementam, mas não são equivalentes.
+Apesar de estarem relacionados, **Quality Gate**, **Quality Assurance** e **revisão de código** não representam a mesma coisa.
 
 | Conceito | Escopo | Quem ou o que executa | Resultado típico |
 | --- | --- | --- | --- |
-| **Quality Assurance (QA)** | Conjunto amplo de atividades planejadas para dar confiança de que os requisitos de qualidade serão atendidos. Inclui prevenção, definição de processos, testes, auditorias, métricas e melhoria contínua. | Toda a organização ou equipe ao longo do ciclo de vida. | Confiança e melhoria do processo e do produto. |
-| **Quality Gate** | Ponto de controle dentro desse processo amplo. Compara evidências com critérios de aprovação. | Geralmente automação, regras da plataforma ou uma aprovação formal. | Passa ou falha; pode permitir ou impedir o avanço. |
-| **Revisão de código** | Inspeção das mudanças por outra pessoa, com comentários, sugestões, aprovação ou solicitação de alterações. | Desenvolvedor, mantenedor ou especialista. | Avaliação contextual e feedback humano. |
+| **Quality Assurance (QA)** | Conjunto amplo de atividades planejadas para aumentar a confiança de que os requisitos de qualidade serão atendidos. Envolve prevenção, definição de processos, testes, auditorias, métricas e melhoria contínua. | A equipe ou organização durante todo o ciclo de desenvolvimento. | Maior confiança e melhoria do processo e do produto. |
+| **Quality Gate** | Ponto de controle dentro desse processo. Analisa evidências e compara os resultados com critérios definidos previamente. | Normalmente automações, regras da plataforma ou alguma aprovação formal. | A alteração passa ou falha, podendo avançar ou ser bloqueada. |
+| **Revisão de código** | Análise das alterações feitas por outro integrante da equipe, que pode comentar, sugerir melhorias, aprovar ou solicitar mudanças. | Desenvolvedor, mantenedor ou especialista. | Avaliação contextual e feedback humano. |
 
-Assim, **QA é a estratégia abrangente**, **o gate é o mecanismo de decisão** e **a revisão de código é uma das práticas que pode alimentar ou compor um gate**. Um gate automático identifica com consistência falhas que podem ser expressas como regras; a revisão humana avalia aspectos difíceis de automatizar, como clareza da solução, adequação ao domínio, decisões arquiteturais, legibilidade e possíveis requisitos ausentes.
+De forma resumida, podemos entender que **QA é a estratégia mais ampla de qualidade**, enquanto **o Quality Gate é um mecanismo de decisão dentro dessa estratégia**. A **revisão de código**, por sua vez, é uma das práticas que pode fornecer informações para um gate ou até fazer parte dele.
 
-A revisão humana também só bloqueia efetivamente o merge se a plataforma estiver configurada para exigir aprovação. No GitHub, um simples comentário ou uma solicitação de alterações pode ser apenas informativo se não houver ruleset ou regra de proteção de branch correspondente.
+A automação é muito eficiente para encontrar problemas que conseguem ser expressos por regras, como erros de compilação, falhas de testes, vulnerabilidades conhecidas ou cobertura insuficiente.
+
+Já a revisão humana consegue perceber questões mais difíceis de automatizar, como clareza da solução, legibilidade, decisões de arquitetura, adequação ao domínio do problema e até requisitos que podem ter sido esquecidos.
+
+Também é importante lembrar que uma revisão humana só bloqueia de fato o merge quando a plataforma está configurada para exigir essa aprovação. No GitHub, por exemplo, comentários ou solicitações de alteração podem ser apenas informativos caso não exista uma regra de proteção de branch ou um ruleset exigindo a aprovação.
 
 ## 3. Critérios impeditivos e não impeditivos
 
-Um critério **impeditivo** (blocking) reprova o gate e interrompe o fluxo até que a causa seja corrigida, aceita como exceção ou formalmente dispensada. Deve proteger um requisito mínimo e relevante, produzir resultado suficientemente confiável e indicar uma ação de correção.
+Nem toda métrica observada pelo projeto precisa impedir uma entrega. Por isso, os critérios de um Quality Gate podem ser divididos entre **impeditivos** e **não impeditivos**.
 
-Critérios impeditivos comuns:
+Um critério **impeditivo (blocking)** faz o gate falhar e interrompe o fluxo até que o problema seja corrigido ou que exista uma exceção formalmente aceita.
+
+Esse tipo de critério deve estar relacionado a algo realmente importante para o projeto e, de preferência, produzir um resultado confiável e deixar claro o que precisa ser corrigido.
+
+Alguns critérios impeditivos comuns são:
 
 - **compilação:** nenhum erro de compilação;
-- **testes:** 100% dos testes obrigatórios aprovados;
-- **qualidade do código novo:** nenhum bug ou problema novo acima da severidade definida;
-- **segurança:** nenhuma vulnerabilidade nova crítica ou alta e todos os hotspots de segurança revisados;
-- **cobertura:** cobertura do código novo igual ou superior ao limite acordado, em vez de usar somente a média de todo o projeto;
-- **duplicação:** percentual de duplicação do código novo abaixo do limite;
-- **revisão:** número mínimo de aprovações e ausência de solicitações de alteração pendentes;
-- **integridade do fluxo:** branch atualizada, ausência de conflitos e verificações obrigatórias concluídas com sucesso.
+- **testes:** 100% dos testes considerados obrigatórios devem passar;
+- **qualidade do código novo:** nenhum bug ou problema novo acima da severidade definida pela equipe;
+- **segurança:** nenhuma vulnerabilidade nova considerada crítica ou alta e revisão dos hotspots de segurança;
+- **cobertura:** cobertura do código novo igual ou superior ao limite definido pelo projeto, evitando olhar apenas para a média de todo o código;
+- **duplicação:** percentual de código duplicado abaixo do limite estabelecido;
+- **revisão:** quantidade mínima de aprovações e ausência de solicitações de mudança ainda pendentes;
+- **integridade do fluxo:** branch atualizada, sem conflitos e com todas as verificações obrigatórias concluídas com sucesso.
 
-Um critério **não impeditivo** (non-blocking) gera aviso ou informação, mas não impede a próxima etapa. É adequado para métricas ainda em calibração, dívida técnica legada, tendências de longo prazo ou achados de baixa confiança. Exemplos: aviso sobre complexidade crescente, queda pequena de cobertura, code smell de baixa severidade ou vulnerabilidade cuja ferramenta ainda produz muitos falsos positivos.
+Já um critério **não impeditivo (non-blocking)** gera um aviso ou fornece alguma informação para a equipe, mas não impede que a alteração continue no fluxo.
 
-Nem toda métrica deve virar gate. Frequência de deploy, lead time e taxa de falha de mudanças, por exemplo, são métricas importantes de desempenho de entrega segundo a DORA, mas normalmente servem para orientar melhoria sistêmica. Usá-las para bloquear uma única PR pode incentivar manipulação da métrica e não representar a qualidade daquela mudança.
+Esse tipo de verificação é útil principalmente quando uma métrica ainda está sendo calibrada, quando existe dívida técnica acumulada no projeto ou quando determinada ferramenta ainda apresenta resultados com baixa confiança.
 
-Uma política equilibrada começa com poucos critérios indispensáveis, aplica limites preferencialmente ao **código novo**, registra exceções com justificativa e revê os limiares com dados históricos.
+Alguns exemplos seriam um aviso de aumento de complexidade, uma pequena redução na cobertura, um *code smell* de baixa severidade ou uma vulnerabilidade detectada por uma ferramenta que ainda apresenta muitos falsos positivos.
+
+Também é importante evitar transformar qualquer métrica em um gate. Métricas como frequência de deploy, lead time e taxa de falha de mudanças, por exemplo, são bastante úteis para avaliar o desempenho do processo de entrega, como mostrado pela DORA, mas não necessariamente representam a qualidade de uma PR específica.
+
+Tentar utilizá-las diretamente como condição para bloquear uma pull request pode inclusive incentivar a equipe a otimizar a métrica em vez de resolver o problema real.
+
+Por isso, uma política de Quality Gates equilibrada tende a começar com poucos critérios realmente importantes, aplicar limites principalmente sobre o **código novo**, registrar exceções quando forem necessárias e ajustar os limites conforme o projeto acumula dados e experiência.
 
 ## 4. Benefícios, limitações e falsos positivos
 
 ### Benefícios
 
-- **feedback rápido:** o autor descobre problemas perto do momento em que foram introduzidos;
-- **consistência:** a mesma regra é aplicada a todas as mudanças;
-- **prevenção de regressões:** falhas conhecidas deixam de chegar à branch de integração;
-- **transparência:** a equipe sabe por que uma PR passou ou falhou;
-- **rastreabilidade:** resultados do pipeline e decisões de revisão ficam registrados;
-- **qualidade incorporada ao fluxo:** testes e segurança deixam de ser uma etapa tardia e passam a acompanhar a entrega contínua;
-- **redução de risco:** somente artefatos que atingem o nível mínimo seguem para integração ou implantação.
+A adoção de Quality Gates pode trazer vários benefícios para o fluxo de desenvolvimento:
 
-A pesquisa da DORA relaciona integração contínua, testes automatizados e feedback rápido a entregas mais estáveis e de maior qualidade. O benefício, porém, vem da combinação de práticas técnicas e culturais, e não da simples presença de uma ferramenta.
+- **feedback rápido:** o desenvolvedor consegue descobrir problemas próximo do momento em que foram introduzidos;
+- **consistência:** os mesmos critérios são aplicados a todas as alterações;
+- **prevenção de regressões:** erros já conhecidos têm menos chance de chegar à branch de integração;
+- **transparência:** fica mais fácil entender por que uma pull request passou ou falhou;
+- **rastreabilidade:** resultados dos pipelines e decisões tomadas durante as revisões ficam registrados;
+- **qualidade incorporada ao processo:** testes e segurança deixam de aparecer apenas no final do desenvolvimento e passam a acompanhar continuamente as entregas;
+- **redução de risco:** apenas alterações que atingem os requisitos mínimos definidos pelo projeto seguem para integração ou implantação.
+
+Os estudos da DORA relacionam práticas como integração contínua, testes automatizados e ciclos rápidos de feedback com melhores resultados de entrega de software. Porém, esses benefícios não aparecem apenas por instalar uma ferramenta. Eles dependem da combinação entre processos, automação e práticas adotadas pela própria equipe.
 
 ### Limitações
 
-- um gate verifica apenas o que foi transformado em critério mensurável;
-- testes incompletos podem passar mesmo quando existe um defeito não coberto;
-- cobertura alta indica execução de linhas ou ramos, não necessariamente bons testes;
-- limites inadequados podem bloquear mudanças válidas ou permitir mudanças ruins;
-- pipelines lentos reduzem a velocidade do feedback e estimulam tentativas de contornar o processo;
-- regras desatualizadas podem não refletir o risco atual do produto;
-- falhas de infraestrutura, indisponibilidade de serviços e testes instáveis podem reprovar uma alteração correta;
-- automação não compreende integralmente intenção de negócio, arquitetura e experiência do usuário.
+Quality Gates também possuem limitações.
+
+Entre as principais estão:
+
+- um gate só consegue verificar aquilo que foi transformado em um critério mensurável;
+- uma suíte de testes incompleta pode passar mesmo que ainda exista um defeito no sistema;
+- uma cobertura alta significa que determinada quantidade de linhas ou ramos foi executada, mas não garante que os testes tenham boa qualidade;
+- limites definidos de forma inadequada podem bloquear alterações corretas ou permitir alterações problemáticas;
+- pipelines muito demorados aumentam o tempo de feedback e podem fazer a equipe procurar maneiras de contornar o processo;
+- regras antigas podem deixar de representar os riscos atuais do projeto;
+- falhas de infraestrutura, serviços indisponíveis ou testes instáveis podem fazer uma alteração correta ser reprovada;
+- a automação não consegue compreender completamente questões como intenção de negócio, arquitetura ou experiência do usuário.
 
 ### Falsos positivos e falsos negativos
 
-Um **falso positivo** ocorre quando a ferramenta informa uma violação que, após análise contextual, não representa um defeito ou risco real. Isso pode acontecer em análise estática por falta de contexto, em scanners de dependência por uma vulnerabilidade não alcançável ou em testes instáveis que falham sem mudança funcional. Falsos positivos frequentes geram fadiga de alertas, atrasos e perda de confiança no gate.
+Um **falso positivo** acontece quando uma ferramenta aponta um problema, mas, depois de analisar o contexto, percebe-se que aquilo não representa um defeito ou risco real.
 
-Um **falso negativo** é o contrário: o gate aprova, mas um problema real não foi detectado. Ele pode ocorrer porque não havia teste para o cenário, porque a regra estava desativada ou porque a métrica escolhida não representava o risco.
+Isso pode acontecer, por exemplo, quando uma análise estática não possui contexto suficiente para interpretar o código, quando um scanner de dependências identifica uma vulnerabilidade que não pode ser alcançada pela aplicação ou quando um teste instável falha sem que tenha ocorrido uma mudança funcional.
 
-Para reduzir esses riscos, a equipe deve:
+Quando isso acontece com muita frequência, surge a chamada **fadiga de alertas**: a equipe começa a perder confiança nas verificações e pode passar a ignorar até alertas realmente importantes.
 
-- aplicar gates mais rigorosos aos achados de alta severidade e alta confiança;
-- revisar manualmente achados ambíguos;
+O **falso negativo** representa a situação contrária. O gate aprova uma alteração, mas um problema real não foi identificado.
+
+Isso pode acontecer porque não existia um teste para determinado cenário, porque alguma regra estava desativada ou simplesmente porque a métrica escolhida não representava corretamente aquele risco.
+
+Para diminuir esses problemas, algumas práticas podem ser adotadas:
+
+- aplicar critérios mais rigorosos principalmente em problemas de alta severidade e alta confiança;
+- revisar manualmente resultados que dependam muito do contexto;
 - manter testes determinísticos, rápidos e isolados;
-- permitir exceções justificadas, temporárias, auditáveis e com responsável;
-- acompanhar a taxa de falsos positivos e recalibrar regras e limites;
+- permitir exceções justificadas, temporárias, auditáveis e com um responsável definido;
+- acompanhar a quantidade de falsos positivos e ajustar as regras quando necessário;
 - combinar automação com revisão humana e testes exploratórios;
-- preferir condições sobre código novo para não paralisar a evolução por causa de dívida legada.
+- priorizar critérios aplicados ao código novo, evitando que toda a evolução do projeto seja bloqueada por dívida técnica antiga.
 
 ## 5. Relação com CI/CD e DevOps
 
-**Integração Contínua (CI)** é a prática de integrar mudanças com frequência e obter feedback automático por build e testes. O Quality Gate usa as evidências produzidas pela CI para tomar a decisão de aceitar ou rejeitar uma mudança. A CI executa as verificações; o gate interpreta os resultados segundo a política do projeto.
+Os Quality Gates estão diretamente relacionados às práticas de **CI/CD e DevOps**.
 
-Na **Entrega ou Implantação Contínua (CD)**, gates também podem existir entre ambientes. Testes de aceitação, verificação de segurança, observabilidade, aprovação manual ou regras de proteção do ambiente podem controlar se um artefato já validado será promovido para homologação ou produção.
+A **Integração Contínua (CI)** busca integrar alterações com frequência e fornecer feedback automático utilizando processos como compilação e testes.
 
-Em **DevOps**, Quality Gates concretizam a responsabilidade compartilhada por qualidade, segurança e operação. Desenvolvimento, testes e operações definem juntos quais riscos precisam bloquear o fluxo. O objetivo não é criar burocracia, mas automatizar feedback e manter o software em estado potencialmente entregável. Gates excessivos, lentos ou sem relação com risco contrariam esse objetivo; por isso, o processo deve ser continuamente medido e aperfeiçoado.
+Dentro desse fluxo, a CI é responsável por **executar as verificações**, enquanto o Quality Gate utiliza os resultados dessas verificações para decidir se a alteração está ou não dentro do padrão de qualidade definido pelo projeto.
 
-Fluxo simplificado:
+Ou seja, o pipeline pode informar que três testes falharam. O gate é a regra que determina que, se algum teste obrigatório falhar, aquela alteração não pode ser integrada.
+
+Na **Entrega Contínua ou Implantação Contínua (CD)**, os gates também podem aparecer entre diferentes ambientes.
+
+Um artefato pode, por exemplo, passar pela compilação e pelos testes, mas ainda precisar cumprir testes de aceitação, verificações de segurança, critérios de observabilidade ou uma aprovação manual antes de ser enviado para homologação ou produção.
+
+Dentro da cultura **DevOps**, os Quality Gates ajudam a transformar a qualidade, segurança e operação em responsabilidades compartilhadas.
+
+Desenvolvimento, testes e operações podem definir juntos quais riscos são graves o suficiente para interromper uma entrega.
+
+A intenção não deve ser aumentar a burocracia, mas garantir feedback rápido e manter o software em uma condição segura para entrega. Por isso, gates muito lentos, numerosos ou sem relação clara com os riscos do projeto acabam indo contra esse objetivo e precisam ser constantemente avaliados e ajustados.
+
+Um fluxo simplificado pode ser representado da seguinte forma:
 
 ```text
 commit/PR
@@ -120,63 +164,90 @@ merge e etapas de CD
 
 ## 6. Aplicação ao experimento deste projeto
 
-O repositório é uma aplicação Kotlin/JVM e possui um workflow GitHub Actions em `.github/workflows/ci.yml`. Em pushes e pull requests direcionados a `develop`, o job **Pipeline CI** usa Ubuntu, configura o JDK 17 e executa:
+No projeto analisado, o repositório utiliza **Kotlin/JVM** e possui um workflow do GitHub Actions localizado em `.github/workflows/ci.yml`.
+
+Em pushes e pull requests direcionados à branch `develop`, o job chamado **Pipeline CI** utiliza Ubuntu, configura o **JDK 17** e executa o seguinte comando:
 
 ```bash
 ./gradlew clean test build --no-daemon
 ```
 
-Os critérios atualmente observáveis são:
+A partir desse pipeline e das regras documentadas pelo projeto, é possível identificar os seguintes critérios:
 
 | Critério do projeto | Natureza atual | Por que pode bloquear uma PR |
 | --- | --- | --- |
-| **Compilação com Kotlin/JVM e JDK 17** | Automático no job `build`. | Código que não compila não gera um artefato utilizável; o Gradle encerra com erro e o check do GitHub Actions falha. |
-| **Testes automatizados** | Automático pelas tarefas `test` e `build`. | Uma asserção com falha ou erro de execução faz a tarefa falhar, indicando regressão ou comportamento diferente do esperado. |
-| **Build completo** | Automático pela tarefa `build`. | Valida o ciclo de montagem e as verificações ligadas ao lifecycle do Gradle; uma tarefa obrigatória malsucedida resulta em build sem sucesso. |
-| **Execução limpa** | Automático por `clean`. | Elimina a dependência de artefatos antigos e aumenta a confiança de que o resultado pode ser reproduzido em um ambiente novo. |
-| **Conclusão em até 10 minutos** | Automático pelo `timeout-minutes: 10`. | Evita jobs indefinidamente presos e limita o tempo de feedback; exceder o limite encerra o job como falha. |
-| **Revisão de outro integrante** | Regra de processo descrita no `README.md` e em `CONTRIBUTING.md`. | A revisão encontra problemas contextuais que build e testes não detectam. Ela só se torna bloqueio técnico se `develop` exigir aprovações por proteção de branch ou ruleset. |
-| **PR direcionada a `develop` e sem envio direto às branches compartilhadas** | Regra de fluxo documentada. | Preserva o ponto de integração e garante a execução do workflow no evento `pull_request` para `develop`; sua imposição técnica também depende das regras da branch. |
+| **Compilação com Kotlin/JVM e JDK 17** | Automático no job `build`. | Um código que não compila não consegue gerar um artefato utilizável. Nesse caso, o Gradle termina a execução com erro e o check do GitHub Actions falha. |
+| **Testes automatizados** | Automático pelas tarefas `test` e `build`. | Caso uma asserção falhe ou ocorra algum erro durante os testes, a tarefa também falha. Isso pode indicar uma regressão ou comportamento diferente do esperado. |
+| **Build completo** | Automático pela tarefa `build`. | O `build` valida o ciclo de montagem e as verificações ligadas ao lifecycle do Gradle. Se alguma tarefa obrigatória falhar, o build não é concluído com sucesso. |
+| **Execução limpa** | Automático por `clean`. | Remove artefatos produzidos anteriormente e ajuda a garantir que o resultado não depende de arquivos de builds antigos, aumentando a confiança na reprodutibilidade. |
+| **Conclusão em até 10 minutos** | Automático pelo `timeout-minutes: 10`. | Impede que um job fique preso indefinidamente e limita o tempo de feedback. Caso ultrapasse esse limite, a execução é encerrada como falha. |
+| **Revisão de outro integrante** | Regra de processo descrita no `README.md` e em `CONTRIBUTING.md`. | A revisão pode identificar problemas de contexto que os testes e o build não conseguem detectar. Porém, ela só funciona como bloqueio técnico quando `develop` exige aprovações por proteção de branch ou ruleset. |
+| **PR direcionada a `develop` e sem envio direto às branches compartilhadas** | Regra de fluxo documentada. | Mantém `develop` como ponto controlado de integração e garante que o workflow seja executado no evento `pull_request` direcionado a essa branch. A imposição técnica dessa regra também depende da configuração da branch. |
 
-Portanto, é importante distinguir **verificação executada** de **bloqueio de merge configurado**. O workflow produz um status de sucesso ou falha. Para garantir que uma PR não seja integrada quando o job falhar, `develop` deve ter uma regra que exija o status **Pipeline CI**. Da mesma forma, a orientação de aguardar revisão somente é um gate obrigatório quando a branch exige o número mínimo de aprovações. Na consulta realizada em 16/08/2026, a API pública do repositório não apresentou ruleset aplicável a `develop`; logo, esses controles estão documentados, mas sua imposição automática ainda precisa ser configurada.
+Um ponto importante no experimento é diferenciar uma **verificação executada** de um **bloqueio de merge realmente configurado**.
 
-O experimento pode evoluir gradualmente com análise estática, cobertura e segurança. Os limites devem ser definidos depois de medir a linha de base, dando preferência ao código novo. Um conjunto inicial razoável seria: compilação e testes sempre impeditivos; cobertura e análise estática inicialmente informativas; depois, quando estabilizadas, ausência de novos problemas críticos, revisão de hotspots e cobertura mínima do código novo como impeditivos.
+O GitHub Actions consegue executar o pipeline e produzir um resultado de sucesso ou falha. Porém, para garantir que uma PR não seja integrada quando esse pipeline falhar, a branch `develop` precisa possuir uma regra exigindo que o status **Pipeline CI** seja aprovado antes do merge.
 
-## 7. Parte da apresentação — roteiro resumido
+O mesmo vale para a revisão de código. Embora o projeto possa orientar que toda PR seja revisada, essa revisão só se torna um Quality Gate obrigatório quando a configuração da branch exige uma quantidade mínima de aprovações.
 
-**Slide 1 — Conceito e problema**
+Na consulta realizada em **16/08/2026**, a API pública do repositório não apresentou um ruleset aplicável à branch `develop`. Dessa forma, esses controles estão documentados como parte do processo, mas sua imposição automática ainda precisa ser configurada.
 
-Quality Gate é um ponto de decisão baseado em critérios objetivos. Ele transforma resultados de testes e análises em uma regra de avanço e evita que erros conhecidos sejam integrados por pressa ou inconsistência.
+Como evolução do experimento, outros critérios podem ser adicionados aos poucos, como **análise estática, cobertura de testes e verificações de segurança**.
 
-**Slide 2 — Conceitos complementares**
+O ideal é primeiro medir a situação atual do projeto e definir uma linha de base antes de transformar essas métricas em critérios impeditivos.
 
-QA é a estratégia ampla de garantia da qualidade; revisão de código é a análise humana da mudança; Quality Gate é a decisão de passa/falha que pode usar tanto verificações automáticas quanto aprovações humanas.
+Uma estratégia inicial seria manter **compilação e testes sempre como critérios impeditivos**, enquanto cobertura e análise estática começariam apenas como informações ou alertas.
 
-**Slide 3 — Blocking e non-blocking**
+Depois que essas ferramentas e seus limites estiverem mais estáveis, o gate poderia evoluir para bloquear, por exemplo:
 
-Compilação quebrada, teste com falha e vulnerabilidade crítica são bons candidatos a bloqueio. Tendências, dívida legada e alertas ainda não calibrados devem começar como informativos.
+- novos problemas críticos;
+- hotspots de segurança ainda não revisados;
+- cobertura do código novo abaixo do limite definido.
 
-**Slide 4 — Benefícios e limites**
-
-Gates entregam feedback rápido, consistência e rastreabilidade. Não substituem bons testes nem julgamento humano e podem produzir falsos positivos, por isso precisam de revisão e calibração contínuas.
-
-**Slide 5 — Nosso experimento**
-
-O GitHub Actions executa uma build limpa, testes e build completo com JDK 17 nas PRs para `develop`. A próxima etapa de governança é tornar o status do pipeline e a aprovação humana regras obrigatórias da branch e, depois, adicionar métricas de código novo.
+Dessa forma, o Quality Gate cresce junto com o projeto sem criar bloqueios excessivos logo no início.
 
 ## Referências
 
-Todas as fontes abaixo foram efetivamente utilizadas na elaboração desta página:
+As referências abaixo foram utilizadas para fundamentar os conceitos apresentados e priorizam documentação oficial e fontes reconhecidas na área:
 
-1. [SonarSource — Understanding quality gates](https://docs.sonarsource.com/sonarqube/latest/user-guide/quality-gates/): conceito, condições de gate, foco em código novo, cobertura, duplicação e hotspots de segurança.
-2. [GitHub Docs — About pull request reviews](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews): finalidade da revisão, tipos de decisão e condição para uma solicitação de mudanças bloquear o merge.
-3. [GitHub Docs — Managing and standardizing pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/getting-started/managing-and-standardizing-pull-requests): proteção de branches, aprovações e verificações de status obrigatórias.
-4. [GitHub Docs — Troubleshooting required status checks](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks): funcionamento e limitações de checks obrigatórios.
-5. [GitHub Docs — Deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments): gates de implantação, revisores obrigatórios e regras de proteção de ambientes.
-6. [DORA — Continuous integration](https://dora.dev/capabilities/continuous-integration/): integração frequente, builds e testes automáticos, feedback rápido e estabilidade.
-7. [DORA — Continuous delivery](https://dora.dev/capabilities/continuous-delivery/): entrega segura, sustentável e com qualidade incorporada ao ciclo de vida.
-8. [DORA — Test automation](https://dora.dev/capabilities/test-automation/): testes contínuos, rápidos e confiáveis no pipeline.
-9. [DORA — Software delivery performance metrics](https://dora.dev/guides/dora-metrics/): distinção entre métricas de desempenho do fluxo e critérios adequados a uma mudança individual.
-10. [ISTQB — Standard Glossary of Terms Used in Software Testing, versão 3.3](https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf): definição de Quality Assurance e conceitos de qualidade.
-11. [Gradle User Manual — Organizing Tasks](https://docs.gradle.org/current/userguide/organizing_tasks.html): tarefas de lifecycle `build` e `check` e sua relação com testes e verificações de qualidade.
-12. [Gradle User Manual — Base Plugin](https://docs.gradle.org/current/userguide/base_plugin.html): papel das tarefas `clean`, `check` e `assemble` no ciclo de build.
+1. [SonarSource — Quality Gates](https://docs.sonarsource.com/sonarqube-server/2025.1/instance-administration/analysis-functions/quality-gates)  
+   Documentação oficial sobre funcionamento dos Quality Gates, condições de aprovação e aplicação de critérios sobre código novo.
+
+2. [SonarSource — Clean as You Code](https://docs.sonarsource.com/sonarqube-server/10.8/instance-administration/analysis-functions/quality-gates)  
+   Apresenta a abordagem de aplicar critérios de qualidade principalmente ao código novo, incluindo problemas, segurança, cobertura e duplicação.
+
+3. [GitHub Docs — About pull request reviews](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)  
+   Explica o funcionamento das revisões de pull requests, aprovações e solicitações de alterações.
+
+4. [GitHub Docs — About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)  
+   Documenta como branches protegidas podem exigir revisões, verificações de status e outras condições antes do merge.
+
+5. [GitHub Docs — Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)  
+   Descreve as regras disponíveis em rulesets, incluindo a exigência de verificações de CI antes da integração.
+
+6. [GitHub Docs — Troubleshooting required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)  
+   Explica o comportamento e algumas limitações das verificações de status obrigatórias.
+
+7. [GitHub Docs — Deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)  
+   Referência sobre ambientes, aprovações e regras de proteção que podem atuar como gates durante processos de implantação.
+
+8. [DORA — Continuous Integration](https://dora.dev/capabilities/continuous-integration/)  
+   Discute integração frequente, automação, pequenos lotes de mudanças e ciclos rápidos de feedback.
+
+9. [DORA — Continuous Delivery](https://dora.dev/capabilities/continuous-delivery/)  
+   Apresenta os princípios de entrega contínua e da capacidade de disponibilizar mudanças de maneira rápida, segura e sustentável.
+
+10. [DORA — Test Automation](https://dora.dev/capabilities/test-automation/)  
+    Aborda a importância de testes automatizados rápidos e confiáveis executados continuamente no pipeline.
+
+11. [DORA — Software Delivery Performance Metrics](https://dora.dev/guides/dora-metrics/)  
+    Apresenta métricas utilizadas para avaliar velocidade e estabilidade do processo de entrega de software.
+
+12. [ISTQB — Standard Glossary of Terms Used in Software Testing, versão 3.3](https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf)  
+    Utilizado como referência para conceitos relacionados a Quality Assurance, testes e qualidade de software.
+
+13. [Gradle User Manual — Organizing Tasks](https://docs.gradle.org/current/userguide/organizing_tasks.html)  
+    Documentação sobre tarefas de lifecycle do Gradle, incluindo `build`, `assemble` e `check`.
+
+14. [Gradle User Manual — Command-Line Interface](https://docs.gradle.org/current/userguide/command_line_interface.html)  
+    Complementa a documentação sobre a execução das tarefas e dependências utilizadas durante o processo de build.
