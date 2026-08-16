@@ -71,6 +71,8 @@ Detekt e ktlint podem se sobrepor em algumas regras de estilo. Neste projeto, am
 
 ## SonarQube Cloud
 
+Para a justificativa da escolha entre o servidor self-managed e o serviço hospedado, consulte [SonarQube e SonarQube Cloud](SonarQube-e-SonarQube-Cloud). A página também documenta o login pelo GitHub, a importação do repositório, o plano Free e a configuração segura das chaves.
+
 O scanner Gradle envia fontes, testes e o XML do JaCoCo para `https://sonarcloud.io`. O parâmetro `sonar.qualitygate.wait=true` faz o scanner aguardar o resultado remoto e reprovar a etapa quando o Quality Gate falha.
 
 Configuração no GitHub:

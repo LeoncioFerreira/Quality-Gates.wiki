@@ -43,6 +43,7 @@ Cada página deve conter:
 
 - [Fundamentos de Quality Gates](Fundamentos-de-Quality-Gates)
 - [Ferramentas e integração do Quality Gate](Ferramentas-e-integracao-do-Quality-Gate)
+- [SonarQube e SonarQube Cloud](SonarQube-e-SonarQube-Cloud)
 - [Testes automatizados e cobertura](Testes-automatizados-e-cobertura)
 - [Métricas e análise estática](Metricas-e-analise-estatica)
 - [Qualidade e segurança de software](Qualidade-e-seguranca-de-software)
