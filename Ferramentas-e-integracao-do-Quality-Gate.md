@@ -1,8 +1,3 @@
-# Ferramentas e integração do Quality Gate
-
-**Responsável:** Leôncio Ferreira  
-**Prazo:** 16/08/2026
-
 ## Visão geral
 
 O projeto combina verificações locais, integração contínua e análise remota. Nenhuma ferramenta isolada comprova qualidade; cada uma cobre riscos diferentes e todas alimentam a decisão de permitir ou bloquear uma mudança.

@@ -15,7 +15,7 @@ Pesquisar os fundamentos de Quality Gates, configurar ferramentas no pipeline de
 | Integrante | Tema | Página |
 | --- | --- | --- |
 | André Wesley | Fundamentos, CI/CD, DevOps, QA e revisão humana | [Acessar página](Fundamentos-de-Quality-Gates) |
-| Leôncio Ferreira | Ferramentas, integração e reprodução técnica | [Ferramentas](Ferramentas-e-integracao-do-Quality-Gate) · [Reprodução](Reproducao-do-experimento) |
+| Leôncio Ferreira | Ferramentas, integração, SonarQube e reprodução técnica | [Ferramentas](Ferramentas-e-integracao-do-Quality-Gate) · [SonarQube e Cloud](SonarQube-e-SonarQube-Cloud) · [Reprodução](Reproducao-do-experimento) |
 | Pedro Kauan | Testes automatizados e cobertura JaCoCo | [Acessar página](Testes-automatizados-e-cobertura) |
 | Salomão Rodrigues | Métricas, Detekt e análise estática | [Acessar página](Metricas-e-analise-estatica) |
 | Paulo Gabriel | Qualidade, segurança e SonarQube Cloud | [Acessar página](Qualidade-e-seguranca-de-software) |
