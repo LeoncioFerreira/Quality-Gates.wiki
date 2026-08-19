@@ -12,7 +12,7 @@ Pesquisar os fundamentos de Quality Gates, configurar ferramentas no pipeline de
 
 ## Como ler nossa wiki
 
-Para um melhor entendimento sobre a implantação e uso dos Quality Gates, recomendamos que você leia os tópicos seguindo a **ordem numérica** (de 1 a 10) apresentada na tabela abaixo.
+Para um melhor entendimento sobre a implantação e uso dos Quality Gates, recomendamos que você leia os tópicos seguindo a **ordem numérica** (de 1 a 9) apresentada na tabela abaixo.
 
 A leitura sequencial foi pensada para construir o conhecimento de forma progressiva, partindo dos fundamentos teóricos até a aplicação prática, ferramentas de análise estática, testes automatizados e o experimento final.
 
@@ -29,7 +29,6 @@ A leitura sequencial foi pensada para construir o conhecimento de forma progress
 | 7 | Ramona Vitória | Experimento: PR bloqueada e aprovada | [Acessar página](Experimento-PR-bloqueada-e-aprovada) |
 | 8 | Leôncio Ferreira | Reprodução do experimento | [Acessar página](Reproducao-do-experimento) |
 | 9 | Equipe | Conclusões | [Acessar página](Conclusoes) |
-| 10 | Equipe | Referências | [Acessar página](Referencias) |
 
 ## Repositório
 

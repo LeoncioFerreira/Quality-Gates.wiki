@@ -10,4 +10,3 @@
 - [Experimento](Experimento-PR-bloqueada-e-aprovada)
 - [Reprodução](Reproducao-do-experimento)
 - [Conclusões](Conclusoes)
-- [Referências](Referencias)
