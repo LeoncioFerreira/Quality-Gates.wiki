@@ -10,22 +10,405 @@
 - Como a revisão humana complementa os checks automáticos?
 - Quais cuidados evitam que falhas intencionais ou informações confidenciais sejam integradas ao projeto?
 
-## Experimentos
-<html>
-<body>
-<!--StartFragment--><h3 class="w6asjq_TextBase GgxHUa_Title PDq2pG_selectionAnchorContainer" data-d-component="title" data-d-size="xl" data-d-weight="semibold">Relatório – Experimento PR bloqueada e aprovada<span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text"><span class="w6asjq_TextBase _85PZeG_Text" data-d-component="text" data-d-default-strong="" data-d-inline=""/p><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text"><span class="w6asjq_TextBase _85PZeG_Text" data-d-component="text" data-d-default-strong="" data-d-inline=""/p><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="lg" data-d-weight="semibold">Branches utilizadas</h3><ul class="PSWZZq_List" data-d-component="list" data-d-marker="bullet" data-d-marker-layout="native"><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text"><code class="er4J8W_Code" data-d-component="code">feature/experimento-ktlint</code></p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text"><code class="er4J8W_Code" data-d-component="code">feature/experimento-detekt</code></p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text"><code class="er4J8W_Code" data-d-component="code">feature/experimento-JaCoCo</code></p></div></div></li></ul><div class="S6IMGG_Divider" data-d-component="divider"></div><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="xl" data-d-weight="semibold">Objetivo</h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Demonstrar que os Quality Gates configurados no projeto realmente impedem a integração de uma Pull Request quando uma regra obrigatória é violada, além de comprovar a aprovação da mesma PR após a correção das falhas.</p><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Os experimentos envolveram:</p><ul class="PSWZZq_List" data-d-component="list" data-d-marker="bullet" data-d-marker-layout="native"><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">bloqueio por KtLint;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">bloqueio por Detekt;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">bloqueio por JaCoCo;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">acompanhamento da análise no SonarQube Cloud;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">aprovação após a correção das falhas.</p></div></div></li></ul><div class="S6IMGG_Divider" data-d-component="divider"></div><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="xl" data-d-weight="semibold">Fluxo utilizado</h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Em todos os experimentos foi seguido o mesmo procedimento:</p><ol class="PSWZZq_List" data-d-component="list" data-d-marker="number" data-d-marker-layout="native"><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Criar uma branch específica para o experimento.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Abrir uma Pull Request para a branch <code class="er4J8W_Code" data-d-component="code">develop</code>.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Inserir uma falha controlada.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Aguardar a execução do GitHub Actions.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Registrar a reprovação.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Corrigir a falha.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Enviar um novo commit.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Confirmar a aprovação dos checks.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Registrar o resultado no SonarQube Cloud.</p></div></div></li></ol><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="lg" data-d-weight="semibold">Linha do tempo do experimento</h3><div class="_6IUVGW_TableFrame" data-d-column-sizing="auto" data-d-component="table">
-Etapa | Status
--- | --
-Pull Request aberta | ✅
-GitHub Actions executado | ✅
-Check falhou | ❌
-Merge bloqueado | ❌
-Correção aplicada | ✅
-Novo commit enviado | ✅
-Checks reexecutados | 🔄
-Quality Gate Passed | ✅
-Pull Request pronta para merge | ✅
+## Branches utilizadas
 
-</div><div class="S6IMGG_Divider" data-d-component="divider"></div><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="xl" data-d-weight="semibold">Benefícios observados</h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Durante os experimentos foi possível observar que:</p><ul class="PSWZZq_List" data-d-component="list" data-d-marker="bullet" data-d-marker-layout="native"><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Pull Requests com falhas são bloqueadas automaticamente.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">O pipeline informa exatamente qual ferramenta causou a reprovação.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Os relatórios facilitam a identificação da linha e da regra violada.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Após a correção, os checks são reexecutados automaticamente.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">O SonarQube Cloud fornece uma visão consolidada da qualidade da Pull Request.</p></div></div></li></ul><div class="S6IMGG_Divider" data-d-component="divider"></div><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="xl" data-d-weight="semibold">Limitações encontradas</h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Algumas dificuldades apareceram durante a execução dos experimentos.</p><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="lg" data-d-weight="semibold">Java no Codespaces</h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">O ambiente estava utilizando:</p><ul class="PSWZZq_List" data-d-component="list" data-d-marker="bullet" data-d-marker-layout="native"><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Java 11</p></div></div></li></ul><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Enquanto o projeto exigia:</p><ul class="PSWZZq_List" data-d-component="list" data-d-marker="bullet" data-d-marker-layout="native"><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Java 17</p></div></div></li></ul><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Foi necessário configurar o ambiente antes das verificações locais.</p><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="lg" data-d-weight="semibold">Regras rígidas do KtLint</h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">O projeto utiliza regras específicas de formatação, incluindo:</p><ul class="PSWZZq_List" data-d-component="list" data-d-marker="bullet" data-d-marker-layout="native"><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">quebra de linha em chamadas encadeadas;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">obrigatoriedade de nova linha ao final do arquivo;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">proibição de <code class="er4J8W_Code" data-d-component="code">imports</code> com <code class="er4J8W_Code" data-d-component="code">wildcard</code>.</p></div></div></li></ul><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Essas regras geraram diversas reprovações até que o formato esperado fosse reproduzido corretamente.</p><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="lg" data-d-weight="semibold">JaCoCo</h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Reduzir poucos testes não foi suficiente para provocar a reprovação.</p><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Por isso, foi necessário elevar temporariamente o limite mínimo de cobertura de <span class="w6asjq_TextBase _85PZeG_Text" data-d-component="text" data-d-default-strong="" data-d-inline="">70% para 80%</span>, criando um cenário controlado de falha antes de restaurar a configuração original.</p><div class="S6IMGG_Divider" data-d-component="divider"></div><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="xl" data-d-weight="semibold">Cuidados adotados</h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Durante todos os experimentos foram seguidas as recomendações da Wiki.</p><ul class="PSWZZq_List" data-d-component="list" data-d-marker="bullet" data-d-marker-layout="native"><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Não houve merge de falhas intencionais em <code class="er4J8W_Code" data-d-component="code">develop</code>.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Os experimentos foram realizados em branches próprias.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">As Pull Requests experimentais serviram apenas para demonstrar os bloqueios.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Nenhuma configuração permanente das ferramentas foi desativada.</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Nenhum token ou informação sensível foi exposto nas evidências.</p></div></div></li></ul><div class="S6IMGG_Divider" data-d-component="divider"></div><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="xl" data-d-weight="semibold">Evidências registradas</h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Cada experimento gerou evidências contendo:</p><ul class="PSWZZq_List" data-d-component="list" data-d-marker="bullet" data-d-marker-layout="native"><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Pull Requests experimentais;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">logs do GitHub Actions;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">mensagens de erro do KtLint;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">mensagens de erro do Detekt;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">falha do <code class="er4J8W_Code" data-d-component="code">jacocoTestCoverageVerification</code>;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">aprovação posterior da mesma Pull Request;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">análise do SonarQube Cloud com <code class="er4J8W_Code" data-d-component="code">Quality Gate Passed</code>.</p></div></div></li></ul><div class="S6IMGG_Divider" data-d-component="divider"></div><h3 class="w6asjq_TextBase GgxHUa_Title" data-d-component="title" data-d-size="xl" data-d-weight="semibold">Conclusão</h3><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Os experimentos demonstraram que os Quality Gates configurados no projeto funcionam como barreiras efetivas para impedir a integração de código que não atende aos critérios mínimos de qualidade.</p><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Cada ferramenta atuou em uma responsabilidade diferente:</p><ul class="PSWZZq_List" data-d-component="list" data-d-marker="bullet" data-d-marker-layout="native"><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">o <span class="w6asjq_TextBase _85PZeG_Text" data-d-component="text" data-d-default-strong="" data-d-inline="">KtLint</span> garantiu consistência na formatação do código;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">o <span class="w6asjq_TextBase _85PZeG_Text" data-d-component="text" data-d-default-strong="" data-d-inline="">Detekt</span> identificou problemas de qualidade estática;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">o <span class="w6asjq_TextBase _85PZeG_Text" data-d-component="text" data-d-default-strong="" data-d-inline="">JaCoCo</span> assegurou o cumprimento da cobertura mínima de testes, sendo necessário elevar temporariamente o limite de <span class="w6asjq_TextBase _85PZeG_Text" data-d-component="text" data-d-default-strong="" data-d-inline="">70% para 80%</span> para produzir uma reprovação controlada;</p></div></div></li><li class="PSWZZq_Item" data-d-component="list-item" data-d-marker-layout="native"><div class="PSWZZq_Content"><div class="PSWZZq_Label"><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">o <span class="w6asjq_TextBase _85PZeG_Text" data-d-component="text" data-d-default-strong="" data-d-inline="">SonarQube Cloud</span> consolidou a análise da Pull Request e confirmou sua aprovação após as correções.</p></div></div></li></ul><p class="w6asjq_TextBase _85PZeG_Text" data-d-component="text">Os experimentos também evidenciaram que a combinação entre verificações automáticas e revisão humana oferece um processo de integração mais seguro e confiável, permitindo identificar problemas antes que eles sejam incorporados ao fluxo principal de desenvolvimento.</p><!--EndFragment-->
-</body>
-</html>
+- `feature/experimento-ktlint`
+- `feature/experimento-detekt`
+- `feature/experimento-JaCoCo`
+
+---
+
+# Objetivo
+
+Demonstrar que os **Quality Gates** configurados no projeto impedem a integração de uma Pull Request quando uma regra obrigatória é violada, além de comprovar a aprovação da mesma PR após a correção das falhas.
+
+Os experimentos envolveram:
+
+- bloqueio por **KtLint**;
+- bloqueio por **Detekt**;
+- bloqueio por **JaCoCo**;
+- acompanhamento da análise no **SonarQube Cloud**;
+- aprovação após a correção das falhas.
+
+---
+
+# Fluxo utilizado
+
+Em todos os experimentos foi seguido o mesmo procedimento.
+
+1. Criar uma branch específica para o experimento.
+2. Abrir uma Pull Request para `develop`.
+3. Inserir uma falha controlada.
+4. Aguardar a execução do GitHub Actions.
+5. Registrar a reprovação.
+6. Corrigir a falha.
+7. Enviar um novo commit.
+8. Confirmar a aprovação dos checks.
+9. Registrar o resultado no SonarQube Cloud.
+
+---
+
+# Experimento 1 – KtLint
+
+## Objetivo
+
+Comprovar que violações de formatação impedem a aprovação da Pull Request.
+
+## Alteração realizada
+
+Inicialmente foi criada uma Pull Request com uma pequena alteração no arquivo `arquitetura.md`, denominada **"Início do experimento"**.
+<img width="1838" height="853" alt="image7" src="https://github.com/user-attachments/assets/ed341836-fe73-4c16-9868-cb64af18eda5" />
+Em seguida, foram inseridas falhas de formatação em arquivos Kotlin, como:
+
+- espaços excessivos;
+- linhas em branco desnecessárias;
+- indentação incorreta;
+- espaços no final da linha.
+
+**Arquivo alterado:**
+
+- `Avaliacao.kt`
+
+### Evidência da PR
+<img width="1228" height="533" alt="image8" src="https://github.com/user-attachments/assets/58e1d316-25be-464a-820c-4dcd6055f948" />
+
+## O que o log comprova
+
+- **Ferramenta responsável:** `ktlint`
+- **Tarefa que falhou:** `:ktlintMainSourceSetCheck`
+- **Arquivos afetados:**
+  - `Aluno.kt` (linhas 8 e 9)
+  - `Avaliacao.kt` (linhas 7, 11, 13, 14, 15, 19, 20, 24, 25 e 26)
+- **Resultado:** `BUILD FAILED` com `exit code 1`, bloqueando a Pull Request.
+
+<img width="936" height="851" alt="image13" src="https://github.com/user-attachments/assets/cece85e2-79b9-48c2-b4a7-f0c9dd9fd1fc" />
+
+---
+
+## Resultado da reprovação
+
+O pipeline falhou na tarefa:
+
+```text
+Task :ktlintMainSourceSetCheck FAILED
+```
+
+O relatório apresentou mensagens como:
+
+- `Unnecessary long whitespace`
+- `Needless blank line(s)`
+- `Unexpected indentation`
+- `Trailing space(s)`
+
+O GitHub exibiu a Pull Request bloqueada pelo Quality Gate.
+### Evidência do GitHub Actions
+
+<img width="1344" height="709" alt="image9" src="https://github.com/user-attachments/assets/8d6bb44e-7797-4f92-ae23-0bdd4ee5e808" />
+
+---
+
+## Correção aplicada
+
+Foram realizadas as seguintes correções:
+
+- remoção dos espaços extras;
+- ajuste da indentação;
+- remoção de linhas em branco indevidas;
+- padronização da formatação.
+
+Foi utilizado o comando:
+
+```bash
+./gradlew ktlintFormat
+```
+<img width="1047" height="629" alt="image6" src="https://github.com/user-attachments/assets/cabdcdc1-0bd4-4946-86db-0da7e2f27b9b" />
+
+Após o novo commit:
+
+```text
+fix: remove espaço extra em Avaliacao.kt
+```
+
+o pipeline apresentou:
+
+```text
+BUILD SUCCESSFUL
+```
+
+### Evidência da aprovação
+
+<img width="1248" height="508" alt="image11" src="https://github.com/user-attachments/assets/321d68d6-e65b-4fa9-906c-fd528e488b97" />
+
+---
+
+# Experimento 2 – Detekt
+
+## Objetivo
+
+Demonstrar que regras de análise estática impedem a integração da Pull Request.
+
+## Alteração realizada
+
+Foi criado um arquivo experimental contendo uma implementação propositalmente inadequada.
+
+```kotlin
+class DetektExperimento {
+    fun exemplo(): Int = 999
+}
+```
+
+Essa implementação viola a regra:
+
+- `FunctionOnlyReturningConstant`
+
+### Evidência da alteração
+
+<img width="1512" height="329" alt="image" src="https://github.com/user-attachments/assets/8986b46d-9d0b-49b5-81b6-06d7aeb0b86e" />
+
+
+---
+
+## Resultado da reprovação
+
+O pipeline falhou em:
+
+```text
+Task :detekt FAILED
+```
+
+O relatório indicou as regras violadas:
+
+- `FunctionOnlyReturningConstant`
+- `NewLineAtEndOfFile`
+
+### Evidência do log
+
+<img width="1354" height="788" alt="image2" src="https://github.com/user-attachments/assets/9d01fb2b-0264-4e4a-9c2c-b3c83b91de1b" />
+
+
+---
+
+## Correção aplicada
+
+Após registrar a evidência da reprovação:
+
+- o arquivo experimental foi removido;
+- o projeto voltou ao estado original.
+
+Resultado:
+
+```text
+BUILD SUCCESSFUL
+```
+
+### Evidência da aprovação
+
+<img width="936" height="851" alt="image13" src="https://github.com/user-attachments/assets/9010ec92-33b6-448f-bd9d-165095897fd9" />
+
+---
+
+# Experimento 3 – JaCoCo
+
+## Objetivo
+
+Comprovar que o limite mínimo de cobertura de testes impede a aprovação da Pull Request.
+
+## Primeira tentativa
+
+Inicialmente foi tentado reduzir a cobertura desabilitando testes.
+
+Apesar da redução, a cobertura permaneceu suficiente e o Quality Gate continuou aprovado.
+
+### Evidência
+
+<img width="810" height="265" alt="image12" src="https://github.com/user-attachments/assets/b8f311dd-ec24-4a70-84c1-6e4efcfdf8ff" />
+
+---
+
+## Estratégia utilizada
+
+Para garantir uma reprovação controlada, foi alterado temporariamente o limite mínimo de cobertura configurado no projeto.
+
+---
+
+## Alteração realizada
+
+O limite foi modificado de:
+
+- **70%**
+
+para:
+
+- **80%**
+
+Essa alteração fez com que a cobertura atual do projeto ficasse abaixo do novo limite exigido.
+
+---
+
+## Resultado da reprovação
+
+O pipeline apresentou:
+
+```text
+Task :jacocoTestCoverageVerification FAILED
+```
+
+A Pull Request permaneceu bloqueada.
+
+### Evidência do erro
+
+<img width="1299" height="745" alt="image10" src="https://github.com/user-attachments/assets/3f026ab5-c7ca-499c-b710-6cd929be6137" />
+
+---
+
+## Correção aplicada
+
+Após registrar a evidência:
+
+- o limite voltou ao valor original de **70%**.
+
+Resultado:
+
+```text
+BUILD SUCCESSFUL
+```
+
+### Evidência da aprovação
+
+<img width="916" height="868" alt="image14" src="https://github.com/user-attachments/assets/1d4ccd60-aca2-4949-a439-1b226c159878" />
+
+---
+
+# SonarQube Cloud
+
+Após a execução dos experimentos foi acompanhada a análise automática realizada pelo SonarQube Cloud.
+
+A análise apresentou:
+
+- **Quality Gate Passed**
+- **0 New Issues**
+- **0 Security Hotspots**
+- **0% Duplication on New Code**
+
+Essa etapa comprova que a análise externa de qualidade foi executada corretamente na Pull Request.
+
+### Evidência
+
+<img width="872" height="384" alt="image3" src="https://github.com/user-attachments/assets/63b38a18-a214-40dc-ac1f-d2b68c1a9df3" />
+
+---
+
+# Revisão humana
+
+Além dos checks automáticos, a Pull Request permaneceu disponível para revisão humana.
+
+Essa etapa demonstra que:
+
+- os Quality Gates validam automaticamente requisitos técnicos;
+- a revisão humana continua necessária para avaliar aspectos como:
+  - lógica de negócio;
+  - legibilidade;
+  - impacto arquitetural;
+  - decisões de implementação.
+
+<img width="1817" height="280" alt="image4" src="https://github.com/user-attachments/assets/01628f73-12fb-4a41-8966-051b78f8c7e0" />
+
+
+---
+
+# Diferença entre os mecanismos
+
+| Mecanismo | Finalidade |
+|-----------|------------|
+| **KtLint** | Padronizar a formatação do código |
+| **Detekt** | Detectar más práticas e problemas de qualidade |
+| **JaCoCo** | Garantir cobertura mínima de testes |
+| **SonarQube Cloud** | Consolidar métricas e análise contínua da PR |
+| **Revisão humana** | Avaliar aspectos não verificáveis automaticamente |
+
+---
+
+# Benefícios observados
+
+Durante os experimentos foi possível observar que:
+
+- Pull Requests com falhas são bloqueadas automaticamente.
+- O pipeline informa exatamente qual ferramenta causou a reprovação.
+- Os relatórios facilitam a identificação da linha e da regra violada.
+- Após a correção, os checks são reexecutados automaticamente.
+- O SonarQube Cloud fornece uma visão consolidada da qualidade da Pull Request.
+
+---
+
+# Limitações encontradas
+
+Algumas dificuldades surgiram durante a execução dos experimentos.
+
+## Java no Codespaces
+
+O ambiente estava utilizando:
+
+- Java 11
+
+Enquanto o projeto exigia:
+
+- Java 17
+
+Foi necessário configurar o ambiente antes das verificações locais.
+
+## Regras rígidas do KtLint
+
+O projeto utiliza regras específicas de formatação, incluindo:
+
+- quebra de linha em chamadas encadeadas;
+- obrigatoriedade de nova linha ao final do arquivo;
+- proibição de imports com wildcard.
+
+Essas regras geraram diversas reprovações até que o formato esperado fosse reproduzido corretamente.
+
+## JaCoCo
+
+Reduzir apenas alguns testes não foi suficiente para provocar a reprovação.
+
+A solução utilizada foi aumentar temporariamente o limite mínimo de cobertura de **70% para 80%**, produzindo um cenário controlado de falha.
+
+---
+
+# Cuidados adotados
+
+Durante todos os experimentos foram seguidas as recomendações da Wiki.
+
+- Não houve merge de falhas intencionais em `develop`.
+- Os experimentos foram realizados em branches próprias.
+- As Pull Requests experimentais serviram apenas para demonstrar os bloqueios.
+- Nenhuma configuração permanente das ferramentas foi desativada.
+- Nenhum token ou informação sensível foi exposto nas evidências.
+
+---
+
+# Evidências registradas
+
+Cada experimento gerou evidências contendo:
+
+- Pull Requests experimentais;
+- logs do GitHub Actions;
+- mensagens de erro do KtLint;
+- mensagens de erro do Detekt;
+- falha do `jacocoTestCoverageVerification`;
+- aprovação posterior da mesma Pull Request;
+- análise do SonarQube Cloud com **Quality Gate Passed**.
+
+---
+
+# Conclusão
+
+Os experimentos demonstraram que os Quality Gates configurados no projeto funcionam como barreiras efetivas para impedir a integração de código que não atende aos critérios mínimos de qualidade.
+
+Cada ferramenta atuou em uma responsabilidade distinta:
+
+- o **KtLint** garantiu a consistência da formatação;
+- o **Detekt** identificou problemas de qualidade estática;
+- o **JaCoCo** assegurou o cumprimento da cobertura mínima de testes, sendo necessário elevar temporariamente o limite de **70% para 80%** para produzir uma reprovação controlada;
+- o **SonarQube Cloud** consolidou a análise da Pull Request e confirmou sua aprovação após as correções.
+
+Os experimentos também evidenciaram que a combinação entre verificações automáticas e revisão humana torna o processo de integração mais seguro e confiável, permitindo identificar problemas antes que sejam incorporados ao fluxo principal de desenvolvimento.
