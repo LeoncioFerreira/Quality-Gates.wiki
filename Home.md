@@ -1,7 +1,5 @@
 # Quality Gates em um projeto Kotlin
 
-**Responsáveis:** André Wesley, Leôncio Ferreira, Pedro Kauan, Salomão Rodrigues, Paulo Gabriel, Ramona Vitória
-
 Trabalho prático sobre a implantação de critérios automáticos de qualidade em um sistema acadêmico Kotlin/JVM, integrando build, testes, cobertura, análise estática, estilo, revisão humana e SonarQube Cloud.
 
 ## Questão norteadora
