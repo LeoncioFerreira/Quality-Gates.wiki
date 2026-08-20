@@ -1,7 +1,5 @@
 # Experimento: PR bloqueada e aprovada
 
-**Responsável:** Ramona Vitória
-
 ## Perguntas orientadoras
 
 - Como demonstrar que um critério impeditivo realmente bloqueia uma pull request?

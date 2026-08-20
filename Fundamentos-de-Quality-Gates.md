@@ -1,8 +1,5 @@
 # Fundamentos de Quality Gates
 
-**Responsável:** André Wesley  
-**Prazo:** 16/08/2026
-
 ## 1. O que é um Quality Gate e qual problema ele resolve?
 
 Um **Quality Gate** (portão de qualidade) funciona como um ponto de controle dentro do processo de desenvolvimento. Antes que uma alteração avance para a próxima etapa, ela é comparada com alguns critérios de qualidade definidos pela equipe.

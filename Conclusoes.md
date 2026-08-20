@@ -1,8 +1,5 @@
 # Conclusões
 
-**Responsabilidade:** Equipe  
-**Prazo:** 17/08/2026
-
 ## Síntese
 
 Ao longo deste projeto, pesquisamos e aplicamos o conceito de **Quality Gates** em um sistema construído em Kotlin para a JVM. A questão norteadora era: *"Como Quality Gates podem impedir a integração de alterações inadequadas sem transformar o desenvolvimento em um processo lento e burocrático?"*

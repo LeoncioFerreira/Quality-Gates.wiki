@@ -1,8 +1,5 @@
 # Qualidade e segurança de software
 
-**Responsável:** Paulo Gabriel  
-**Prazo:** 17/08/2026
-
 Este documento explora os conceitos de qualidade e segurança no contexto da análise contínua de código. O objetivo é diferenciar os tipos de falhas detectadas, detalhar como elas impactam o ciclo de vida do desenvolvimento de software e analisar como essas métricas se comportam na prática durante a execução do nosso pipeline.
 
 Embora existam diversas ferramentas de validação (como o Detekt e o ktlint já configurados localmente no projeto), o foco aqui será entender como a ferramenta de agregação **SonarQube Cloud** interpreta, centraliza e reage a essas métricas.

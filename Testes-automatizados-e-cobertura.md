@@ -1,13 +1,5 @@
 # Testes automatizados e cobertura de código
- 
-**Responsável:** Pedro Kauan
- 
-**Grupo:** Grupo 5
- 
-**Prazo:** 16/08/2026
- 
----
- 
+
 ## 1. Qual é o papel dos testes automatizados em um Quality Gate?
  
 Um Quality Gate é um conjunto de condições de aceite que uma versão do código precisa cumprir antes de avançar no pipeline (merge, build, deploy). Os testes automatizados são a fonte primária de evidência que alimenta esse gate: são eles que geram os dados de execução (quais linhas, instruções e desvios do código rodaram) que uma ferramenta como o JaCoCo transforma em métricas de cobertura, e que o SonarQube depois compara com os limites definidos.
